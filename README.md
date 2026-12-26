@@ -1,11 +1,29 @@
-![navmeshgenerator](docs/images/logo.png)
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/icon.png" />
+  <img alt="navmeshgenerator" src="docs/images/icon.png" width="96" height="96" />
+</picture>
 
 # navmeshgenerator
 
-A replacement for `NavMeshGenerator_x64.exe` from DayZ Tools, in Python. It gets its geometry from a running
-`DayZDiag_x64.exe`, and it takes the same command line. Its output is the same too: for Livonia, 65,333 of its
-65,536 tiles (99.7 %) have exactly the vertices of the navmesh that Bohemia ships, and of 1,000 paths asked from the game
-996 are the same with either file.
+**Build DayZ navigation meshes from Python - one command, no clicking.**
+
+Starts the game, reads the world's geometry and writes a `navmesh.nm` that zombies and animals can walk on.
+
+[![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
+[![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6.svg)](#install)
+
+[Install](#install) ·
+[Use](#use) ·
+[Offline version](https://github.com/yuvalino/navmeshgenerator/tree/offline) ·
+[vwin](https://github.com/yuvalino/vwin)
+
+</div>
+
+A replacement for `NavMeshGenerator_x64.exe` from DayZ Tools. It gets its geometry from a running `DayZDiag_x64.exe`, and it
+takes the same command line. Its output is the same too: for Livonia, 65,333 of its 65,536 tiles (99.7 %) have exactly the
+vertices of the navmesh that Bohemia ships, and of 1,000 paths asked from the game 996 are the same with either file.
 
 ```
 navmeshgenerator navmesh.nm --world enoch
@@ -19,12 +37,11 @@ Needs Windows, Python 3.10+, DayZ from Steam, and a running Steam.
 
 ```
 uv venv --python 3.12
-uv pip install -e .[dev] -e ../vwin
+uv pip install -e .[dev]
 ```
 
-[vwin](https://github.com/yuvalino/vwin) is optional but makes a big difference. DayZDiag slows down to 19 tiles a second when
-its window is not in front, and grabs the mouse when it is. vwin lets it run at full speed in the background while you keep
-your mouse. It loads a DLL into the game, so this program only ever uses it on `DayZDiag_x64.exe`, which has no BattlEye.
+This also installs [vwin](https://github.com/yuvalino/vwin), which lets DayZDiag run at full speed in the background while you
+keep your mouse. It loads a DLL into the game, so this program only ever uses it on `DayZDiag_x64.exe`, which has no BattlEye.
 
 ## Use
 

@@ -1,18 +1,19 @@
 """Starts DayZDiag as a data server, out of the user's way.
 
-The game's frame rate limits the speed.  It runs slowly in the background, and grabs the mouse in front.  The vwin package makes it believe that it is in front while the real
-pointer and focus stay untouched.  vwin loads a DLL into the process: that is fine for DayZDiag, which runs without
-BattlEye, and must never be done to the normal game, hence the fixed file name.
+The game's frame rate limits the speed.  It runs slowly in the background, and grabs the mouse in front.  The vwin
+package makes it believe that it is in front while the real pointer and focus stay untouched.  vwin loads a DLL into
+the process: that is fine for DayZDiag, which runs without BattlEye, and must never be done to the normal game, hence the fixed file name.
 """
 from __future__ import annotations
 
 import os
 import re
 import shutil
-import subprocess
 import tempfile
 import time
 from pathlib import Path
+
+import vwin
 
 EXE = "DayZDiag_x64.exe"
 
@@ -122,15 +123,9 @@ class Game:
             if mods:
                 args.append("-mod=" + ";".join(str(Path(m).resolve()) for m in mods))
             try:
-                import vwin
-            except ImportError:
-                log("vwin is not installed: keep the game window in front, or it slows down to 19 tiles/s")
-                self.process = subprocess.Popen([str(exe), *args], cwd=folder)
-            else:
-                try:
-                    self.process = vwin.launch(str(exe), args, allow=[EXE], cwd=str(folder))
-                except vwin.VwinError as e:
-                    raise GameError(f"could not start the game: {e}") from None
+                self.process = vwin.launch(str(exe), args, allow=[EXE], cwd=str(folder))
+            except vwin.VwinError as e:
+                raise GameError(f"could not start the game: {e}") from None
         except BaseException:
             shutil.rmtree(self.temp, ignore_errors=True)
             raise

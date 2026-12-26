@@ -8,10 +8,9 @@ version = "0.1.0"
 description = "Replacement for the DayZ Tools NavMeshGenerator, fed by DayZDiag"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26", "numba>=0.60"]
+dependencies = ["numpy>=1.26", "numba>=0.60", "vwin>=0.2"]
 
 [project.optional-dependencies]
-game = ["vwin"]
 dev = ["pytest>=8"]
 
 [project.scripts]
