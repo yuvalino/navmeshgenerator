@@ -11,6 +11,7 @@
 
 Starts the game, reads the world's geometry and writes a `navmesh.nm` that zombies and animals can walk on.
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6.svg)](#install)
 
@@ -81,3 +82,7 @@ The `offline` branch has a version that needs no game at all and reads the world
 ## Tests
 
 `pytest`. The tests use a stand-in for the game's data server.
+
+## License
+
+[MIT](LICENSE)
