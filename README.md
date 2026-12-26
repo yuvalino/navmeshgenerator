@@ -79,3 +79,7 @@ buildings are the same in 97 % of tiles that have doors. No generated file has b
 
 `pytest` runs in seconds. Tests against shipped tiles need extracted Livonia data on `P:` and are skipped without it.
 `tools/` holds the comparison scripts used during development.
+
+## License
+
+[MIT](LICENSE)
