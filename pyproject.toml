@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "navmeshgenerator"
+version = "0.1.0"
+description = "Replacement for the DayZ Tools NavMeshGenerator, fed by DayZDiag"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "numba>=0.60"]
+
+[project.optional-dependencies]
+game = ["vwin"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+navmeshgenerator = "navmeshgenerator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/navmeshgenerator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
